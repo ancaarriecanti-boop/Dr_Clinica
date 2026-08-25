@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Tratamientos - Andrea Arrieta</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "secondary": "#5f5d6a",
+                            "primary-fixed": "#e8ddff",
+                            "tertiary": "#62538c",
+                            "inverse-primary": "#cfbdff",
+                            "primary": "#625290",
+                            "error-container": "#ffdad6",
+                            "on-tertiary-fixed-variant": "#4d3d75",
+                            "on-primary": "#ffffff",
+                            "surface-tint": "#655592",
+                            "secondary-container": "#e4e0f0",
+                            "tertiary-container": "#7c6ba7",
+                            "on-primary-container": "#fffbff",
+                            "on-primary-fixed-variant": "#4c3d79",
+                            "outline-variant": "#cac4d0",
+                            "error": "#ba1a1a",
+                            "surface-bright": "#fbf9f8",
+                            "tertiary-fixed-dim": "#cfbdfe",
+                            "on-secondary-fixed-variant": "#474552",
+                            "inverse-on-surface": "#f3f0f0",
+                            "inverse-surface": "#303030",
+                            "on-error": "#ffffff",
+                            "on-primary-fixed": "#200e4b",
+                            "on-secondary-fixed": "#1b1a25",
+                            "outline": "#7a7580",
+                            "surface-variant": "#e4e2e1",
+                            "tertiary-fixed": "#e9ddff",
+                            "on-surface-variant": "#49454f",
+                            "surface-container-highest": "#e4e2e1",
+                            "surface-container-lowest": "#ffffff",
+                            "secondary-fixed": "#e4e0f0",
+                            "surface": "#fbf9f8",
+                            "background": "#fbf9f8",
+                            "on-secondary-container": "#656370",
+                            "surface-container": "#f0eded",
+                            "on-tertiary-container": "#fffbff",
+                            "on-tertiary-fixed": "#201047",
+                            "surface-dim": "#dcd9d9",
+                            "on-background": "#1b1c1c",
+                            "surface-container-low": "#f6f3f2",
+                            "on-tertiary": "#ffffff",
+                            "on-surface": "#1b1c1c",
+                            "primary-container": "#7b6baa",
+                            "primary-fixed-dim": "#cfbdff",
+                            "surface-container-high": "#eae8e7",
+                            "secondary-fixed-dim": "#c8c4d4",
+                            "on-secondary": "#ffffff",
+                            "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "base": "8px",
+                            "md": "24px",
+                            "margin-desktop": "64px",
+                            "sm": "12px",
+                            "lg": "48px",
+                            "xl": "80px",
+                            "gutter": "24px",
+                            "margin-mobile": "16px",
+                            "xs": "4px"
+                    },
+                    "fontFamily": {
+                            "label-md": ["Inter"],
+                            "headline-sm": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "display-lg-mobile": ["Playfair Display"],
+                            "headline-md": ["Playfair Display"],
+                            "display-lg": ["Playfair Display"],
+                            "body-lg": ["Inter"],
+                            "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                            "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                            "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                            "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for an organic feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e4e2e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cac4d0;
+        }
+        
+        /* Ambient shadow for modal */
+        .shadow-ambient {
+            box-shadow: 0 16px 40px rgba(107, 91, 149, 0.08);
+        }
+        
+        /* Subtle row hover */
+        .table-row-hover:hover {
+            background-color: rgba(98, 82, 144, 0.02); /* ~2% opacity primary */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-hidden">
+<!-- App Container -->
+<div class="flex h-screen w-full">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-screen flex flex-col z-40 full-height w-64 rounded-r-xl bg-surface-container-low border-r border-outline-variant transition-transform duration-200 ease-in-out">
+<!-- Header -->
+<div class="p-6 mb-4">
+<div class="flex items-center gap-sm">
+<img alt="Andrea Arrieta Profile" class="w-12 h-12 rounded-full object-cover shadow-sm border border-outline-variant/30" data-alt="A minimalist, soft-focus portrait of a professional woman with a warm, welcoming expression, illuminated by gentle natural light. The style is modern, bright, and incorporates a subtle lavender-toned background to match the calming aesthetic." src="{{ url_for('static', filename='img/andrea-2.png') }}"/>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary m-0 p-0 leading-tight">Andrea Arrieta</h2>
+<span class="font-label-sm text-label-sm text-secondary">Administrador</span>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-2">
+<ul class="space-y-2 pr-4">
+<!-- Inicio -->
+<li>
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full hover:translate-x-1 duration-200" href="{{ url_for('admin') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 300;">dashboard</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+</li>
+<!-- Citas -->
+<li>
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full hover:translate-x-1 duration-200" href="{{ url_for('citas') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 300;">event</span>
+<span class="font-label-md text-label-md">Citas</span>
+</a>
+</li>
+<!-- Pacientes -->
+<li>
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full hover:translate-x-1 duration-200" href="{{ url_for('pacientes') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 300;">group</span>
+<span class="font-label-md text-label-md">Pacientes</span>
+</a>
+</li>
+<!-- Tratamientos (Active) -->
+<li>
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container border-l-4 border-primary rounded-r-full py-3 px-4 transition-transform duration-200 ease-in-out" href="{{ url_for('tratamientos') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 400, 'FILL' 1;">psychology</span>
+<span class="font-label-md text-label-md font-semibold">Tratamientos</span>
+</a>
+</li>
+<!-- Profesionales -->
+<li>
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full hover:translate-x-1 duration-200" href="{{ url_for('profesionales') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 300;">medical_services</span>
+<span class="font-label-md text-label-md">Profesionales</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer Link -->
+<div class="p-4 mt-auto border-t border-outline-variant/30">
+<a class="flex items-center gap-base text-secondary py-2 px-4 hover:bg-surface-container-high transition-all rounded-lg hover:translate-x-1 duration-200" href="{{ url_for('inicio') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 300;">language</span>
+<span class="font-label-md text-label-md">Volver al sitio web</span>
+</a>
+<a class="flex items-center gap-base text-error py-2 px-4 hover:bg-error-container transition-all rounded-lg hover:translate-x-1 duration-200" href="{{ url_for('logout') }}">
+<span class="material-symbols-outlined font-label-md text-label-md" style="font-variation-settings: 'wght' 300;">logout</span>
+<span class="font-label-md text-label-md">Cerrar sesión</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 flex flex-col h-screen overflow-hidden bg-surface-container-low">
+<!-- TopNavBar (Small) -->
+<header class="flex justify-between items-center h-16 px-md bg-surface border-b border-outline-variant w-full shrink-0 z-30">
+<div class="flex items-center">
+<!-- Contextual search or empty space per minimalist design -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-1 focus:ring-primary text-sm font-body-md w-64 transition-all" placeholder="Buscar..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<img alt="Andrea Arrieta Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant/30" data-alt="A small, circular avatar image of a professional woman, matching the calm and bright aesthetic of the main profile picture, serving as a subtle UI element." src="{{ url_for('static', filename='img/andrea-3.png') }}"/>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-y-auto p-md md:p-margin-desktop">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2 tracking-tight">Gestión de Tratamientos</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                            Administre los planes de intervención psicológica. Visualice, cree y modifique las asignaciones activas para mantener un registro estructurado del progreso clínico.
+                        </p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary text-on-primary rounded-lg px-6 py-3 font-label-md text-label-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 whitespace-nowrap" id="openModalBtn">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Nuevo tratamiento
+                    </button>
+</div>
+<!-- Data Table Container (Glassmorphism inspired, highly minimal) -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/30 border-b border-outline-variant">
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Fecha de asignación</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Descripción</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Fecha de inicio</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Fecha de fin</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+{% for t in tratamientos %}
+<tr class="border-b border-outline-variant/50 table-row-hover transition-colors duration-150">
+<td class="py-4 px-6 whitespace-nowrap text-secondary">{{ t.fecha_asignacion }}</td>
+<td class="py-4 px-6 max-w-xs truncate" title="{{ t.descripcion }}">{{ t.descripcion }}</td>
+<td class="py-4 px-6 whitespace-nowrap">{{ t.fecha_inicio }}</td>
+<td class="py-4 px-6 whitespace-nowrap text-secondary">{{ t.fecha_fin or '—' }}</td>
+<td class="py-4 px-6 text-right whitespace-nowrap">
+<button class="text-primary hover:bg-primary-container/20 p-2 rounded-full transition-colors inline-flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 300;">edit</span>
+</button>
+<button class="text-secondary hover:bg-error-container hover:text-error p-2 rounded-full transition-colors inline-flex items-center justify-center ml-1">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'wght' 300;">delete</span>
+</button>
+</td>
+</tr>
+{% else %}
+<tr>
+<td class="py-6 px-6 text-center text-secondary" colspan="5">Aún no hay tratamientos registrados.</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<!-- Empty State / Pagination Area -->
+<div class="px-6 py-4 flex items-center justify-between text-on-surface-variant border-t border-outline-variant/50">
+<span class="font-label-sm text-label-sm">Mostrando {{ tratamientos|length }} de {{ tratamientos|length }} resultados</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay: Nuevo Tratamiento -->
+<div class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300" id="treatmentModal">
+<!-- Heavy backdrop blur as per guidelines -->
+<div class="absolute inset-0 bg-surface/40 backdrop-blur-md" id="modalBackdrop"></div>
+<!-- Modal Content Container -->
+<div class="relative bg-surface rounded-[1.5rem] w-full max-w-lg shadow-ambient transform scale-95 transition-transform duration-300 ease-out border border-outline-variant/50" id="modalPanel">
+<!-- Modal Header -->
+<div class="px-md py-6 border-b border-outline-variant/30 flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface m-0">Nuevo Tratamiento</h3>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container p-1 rounded-full transition-colors" id="closeModalIconBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body (Form) -->
+<div class="p-md">
+<form class="space-y-sm" id="newTreatmentForm" action="{{ url_for('nuevo_tratamiento') }}" method="POST">
+<!-- Fecha de asignación -->
+<div class="flex flex-col gap-xs mb-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="fecha_asignacion">Fecha de asignación</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">calendar_today</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface transition-all focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" id="fecha_asignacion" name="fecha_asignacion" required="" type="date"/>
+</div>
+</div>
+<!-- Descripción -->
+<div class="flex flex-col gap-xs mb-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="descripcion">Descripción</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md text-body-md text-on-surface transition-all focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 resize-none" id="descripcion" name="descripcion" placeholder="Detalles de la intervención..." required="" rows="3"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm mb-sm">
+<!-- Fecha de inicio -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="fecha_inicio">Fecha de inicio</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">event</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface transition-all focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" id="fecha_inicio" name="fecha_inicio" required="" type="date"/>
+</div>
+</div>
+<!-- Fecha de fin -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="fecha_fin">Fecha de fin (Opcional)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">event_available</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface transition-all focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10" id="fecha_fin" name="fecha_fin" type="date"/>
+</div>
+</div>
+</div>
+</form>
+</div>
+<!-- Modal Footer (Actions) -->
+<div class="px-md py-4 bg-surface-container-low/50 border-t border-outline-variant/30 rounded-b-[1.5rem] flex justify-end gap-sm">
+<!-- Ghost Button: Transparent, Lilac border, Lilac text -->
+<button class="bg-transparent border border-primary text-primary rounded-lg px-5 py-2.5 font-label-md text-label-md transition-transform hover:-translate-y-0.5 active:translate-y-0" id="cancelModalBtn" type="button">
+                    Cancelar
+                </button>
+<!-- Primary Button: Solid Lilac, white text -->
+<button class="bg-primary text-on-primary rounded-lg px-6 py-2.5 font-label-md text-label-md transition-transform hover:-translate-y-0.5 hover:shadow-md active:translate-y-0" form="newTreatmentForm" type="submit">
+                    Guardar
+                </button>
+</div>
+</div>
+</div>
+<!-- Micro-interaction Script for Modal -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('treatmentModal');
+            const modalPanel = document.getElementById('modalPanel');
+            const openBtn = document.getElementById('openModalBtn');
+            const closeBtns = [document.getElementById('cancelModalBtn'), document.getElementById('closeModalIconBtn'), document.getElementById('modalBackdrop')];
+
+            const openModal = () => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalPanel.classList.remove('scale-95');
+                modalPanel.classList.add('scale-100');
+            };
+
+            const closeModal = () => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalPanel.classList.remove('scale-100');
+                modalPanel.classList.add('scale-95');
+            };
+
+            openBtn.addEventListener('click', openModal);
+            
+            closeBtns.forEach(btn => {
+                if(btn) btn.addEventListener('click', closeModal);
+            });
+
+            // Prevent closing when clicking inside the panel
+            modalPanel.addEventListener('click', (e) => e.stopPropagation());
+        });
+    </script>
+</body></html>

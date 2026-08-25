@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Pacientes - Andrea Arrieta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#5f5d6a",
+                    "primary-fixed": "#e8ddff",
+                    "tertiary": "#62538c",
+                    "inverse-primary": "#cfbdff",
+                    "primary": "#625290",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#4d3d75",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#655592",
+                    "secondary-container": "#e4e0f0",
+                    "tertiary-container": "#7c6ba7",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#4c3d79",
+                    "outline-variant": "#cac4d0",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#fbf9f8",
+                    "tertiary-fixed-dim": "#cfbdfe",
+                    "on-secondary-fixed-variant": "#474552",
+                    "inverse-on-surface": "#f3f0f0",
+                    "inverse-surface": "#303030",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#200e4b",
+                    "on-secondary-fixed": "#1b1a25",
+                    "outline": "#7a7580",
+                    "surface-variant": "#e4e2e1",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-surface-variant": "#49454f",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#e4e0f0",
+                    "surface": "#fbf9f8",
+                    "background": "#fbf9f8",
+                    "on-secondary-container": "#656370",
+                    "surface-container": "#f0eded",
+                    "on-tertiary-container": "#fffbff",
+                    "on-tertiary-fixed": "#201047",
+                    "surface-dim": "#dcd9d9",
+                    "on-background": "#1b1c1c",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#1b1c1c",
+                    "primary-container": "#7b6baa",
+                    "primary-fixed-dim": "#cfbdff",
+                    "surface-container-high": "#eae8e7",
+                    "secondary-fixed-dim": "#c8c4d4",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "md": "24px",
+                    "margin-desktop": "64px",
+                    "sm": "12px",
+                    "lg": "48px",
+                    "xl": "80px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Playfair Display"
+                    ],
+                    "headline-md": [
+                            "Playfair Display"
+                    ],
+                    "display-lg": [
+                            "Playfair Display"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-sm": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-1 {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex antialiased">
+<!-- SideNavBar (from JSON) -->
+<nav class="hidden md:flex bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant docked full-height left-0 w-64 rounded-r-xl fixed left-0 top-0 h-screen flex-col z-40 transition-transform duration-200 ease-in-out">
+<div class="p-md flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-outline-variant">
+<img alt="Andrea Arrieta Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female psychologist, warm and approachable smile, bright and softly lit background, conveying trust and calm. High quality portrait photograph." src="{{ url_for('static', filename='img/andrea-2.png') }}"/>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary dark:text-primary-fixed truncate">Andrea Arrieta</h2>
+<p class="font-label-sm text-label-sm text-secondary truncate">Administrador</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-sm pr-sm pl-4">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-r-full font-label-md text-label-md" href="{{ url_for('admin') }}">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Inicio</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-r-full font-label-md text-label-md" href="{{ url_for('citas') }}">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span>Citas</span>
+</a>
+</li>
+<li>
+<a aria-current="page" class="flex items-center gap-base bg-secondary-container dark:bg-on-primary-fixed-variant text-on-secondary-container dark:text-primary-fixed border-l-4 border-primary rounded-r-full py-3 px-4 hover:translate-x-1 duration-200 font-label-md text-label-md" href="{{ url_for('pacientes') }}">
+<span class="material-symbols-outlined fill-1" data-icon="group" data-weight="fill">group</span>
+<span>Pacientes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-r-full font-label-md text-label-md" href="{{ url_for('tratamientos') }}">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>Tratamientos</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-r-full font-label-md text-label-md" href="{{ url_for('profesionales') }}">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span>Profesionales</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="p-4 mt-auto">
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-r-full font-label-md text-label-md" href="{{ url_for('inicio') }}">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span>Volver al sitio web</span>
+</a>
+<a class="flex items-center gap-base text-error py-3 px-4 hover:bg-error-container transition-all hover:translate-x-1 duration-200 rounded-r-full font-label-md text-label-md" href="{{ url_for('logout') }}">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 w-full md:ml-64 flex flex-col min-h-screen bg-background">
+<!-- TopNavBar Small (from JSON) -->
+<header class="flex justify-between items-center h-16 px-md w-full bg-surface dark:bg-surface-container-lowest border-b border-outline-variant docked top-0 z-30 sticky">
+<div class="flex items-center gap-sm">
+<!-- Mobile menu toggle (omitted complex logic for brevity, just a visual placeholder) -->
+<button class="md:hidden p-2 text-on-surface-variant rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface">Gestión de Pacientes</h1>
+</div>
+<div class="flex items-center gap-base">
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 transition-all rounded-full scale-[0.98] active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 transition-all rounded-full scale-[0.98] active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-outline-variant ml-sm hidden sm:block">
+<img alt="Andrea Arrieta Avatar" class="w-full h-full object-cover" data-alt="Small thumbnail profile image of Andrea Arrieta, headshot." src="{{ url_for('static', filename='img/andrea-3.png') }}"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-margin-mobile md:p-gutter flex-1 w-full max-w-[1200px] mx-auto">
+<!-- Page Actions & Search -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-lg gap-md">
+<div class="relative w-full sm:max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-full border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant" placeholder="Buscar pacientes..." type="text"/>
+</div>
+<button class="w-full sm:w-auto bg-primary text-on-primary hover:bg-tertiary transition-all duration-200 rounded-lg px-6 py-2.5 font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm hover:translate-y-[-2px]" onclick="document.getElementById('newPatientModal').classList.remove('hidden')">
+<span class="material-symbols-outlined">add</span>
+                    Nuevo paciente
+                </button>
+</div>
+<!-- Patient List (Bento-style list) -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-[0_4px_24px_rgba(107,91,149,0.03)]">
+<!-- Header -->
+<div class="grid grid-cols-12 gap-4 p-4 border-b border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-secondary uppercase tracking-wider">
+<div class="col-span-5 sm:col-span-4">Nombre</div>
+<div class="col-span-5 sm:col-span-5">Apellido</div>
+<div class="col-span-2 sm:col-span-3 text-right">Acciones</div>
+</div>
+<!-- Rows -->
+<div class="divide-y divide-outline-variant">
+{% for paciente in pacientes %}
+<div class="grid grid-cols-12 gap-4 p-4 items-center hover:bg-[#8E7DBE]/5 transition-colors group font-body-md text-body-md">
+<div class="col-span-5 sm:col-span-4 font-medium text-on-surface">{{ paciente.nombre }}</div>
+<div class="col-span-5 sm:col-span-5 text-on-surface-variant">{{ paciente.apellido }}</div>
+<div class="col-span-2 sm:col-span-3 flex justify-end gap-2 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+<button aria-label="Editar" class="p-1.5 text-secondary hover:text-primary transition-colors rounded hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Eliminar" class="p-1.5 text-secondary hover:text-error transition-colors rounded hover:bg-error/10">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+{% else %}
+<div class="p-6 text-center text-secondary font-body-md text-body-md">Aún no hay pacientes registrados.</div>
+{% endfor %}
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Nuevo Paciente -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center px-4" id="newPatientModal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-surface-tint/20 backdrop-blur-[8px]" onclick="document.getElementById('newPatientModal').classList.add('hidden')"></div>
+<!-- Modal Content -->
+<div class="relative bg-surface w-full max-w-lg rounded-[1.5rem] shadow-[0_16px_48px_rgba(107,91,149,0.08)] overflow-hidden flex flex-col max-h-[921px]">
+<div class="px-md py-4 border-b border-outline-variant flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Nuevo Paciente</h3>
+<button class="p-2 text-on-surface-variant hover:text-primary rounded-full hover:bg-surface-container transition-colors" onclick="document.getElementById('newPatientModal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-md overflow-y-auto">
+<!-- Feedback Container (Hidden by default, shown via JS as demo) -->
+<div class="hidden mb-6 p-4 rounded-lg flex items-start gap-3 font-body-md text-body-md" id="formFeedback">
+<!-- Icon populated by JS -->
+<span class="material-symbols-outlined mt-0.5" id="feedbackIcon"></span>
+<p id="feedbackMessage"></p>
+</div>
+<form class="space-y-6" id="newPatientForm" action="{{ url_for('nuevo_paciente') }}" method="POST">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<!-- Nombre -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface" for="nombre">Nombre *</label>
+<input class="w-full px-4 py-2.5 bg-surface rounded-lg border border-outline focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-[#8E7DBE]/20 transition-all font-body-md text-body-md text-on-surface" id="nombre" name="nombre" required="" type="text"/>
+</div>
+<!-- Apellido -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface" for="apellido">Apellido *</label>
+<input class="w-full px-4 py-2.5 bg-surface rounded-lg border border-outline focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-[#8E7DBE]/20 transition-all font-body-md text-body-md text-on-surface" id="apellido" name="apellido" required="" type="text"/>
+</div>
+</div>
+<!-- Fecha de nacimiento -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface" for="fechaNacimiento">Fecha de nacimiento *</label>
+<input class="w-full px-4 py-2.5 bg-surface rounded-lg border border-outline focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-[#8E7DBE]/20 transition-all font-body-md text-body-md text-on-surface" id="fechaNacimiento" name="fechaNacimiento" required="" type="date"/>
+</div>
+<!-- Sexo -->
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface" for="sexo">Sexo</label>
+<select class="w-full px-4 py-2.5 bg-surface rounded-lg border border-outline focus:outline-none focus:border-primary focus:ring-[3px] focus:ring-[#8E7DBE]/20 transition-all font-body-md text-body-md text-on-surface appearance-none" id="sexo" name="sexo">
+<option value="">Seleccione...</option>
+<option value="masculino">Masculino</option>
+<option value="femenino">Femenino</option>
+<option value="otro">Otro</option>
+</select>
+</div>
+</form>
+</div>
+<div class="px-md py-4 border-t border-outline-variant bg-surface-container-lowest flex justify-end gap-sm rounded-b-[1.5rem]">
+<button class="px-6 py-2.5 bg-transparent border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary/5 transition-colors" onclick="document.getElementById('newPatientModal').classList.add('hidden')" type="button">
+                    Cancelar
+                </button>
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-tertiary transition-colors shadow-sm" form="newPatientForm" type="submit">
+                    Guardar paciente
+                </button>
+</div>
+</div>
+</div>
+</body></html>

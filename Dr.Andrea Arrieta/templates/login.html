@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iniciar sesión - Andrea Arrieta</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "secondary": "#5f5d6a",
+                    "primary-fixed": "#e8ddff",
+                    "tertiary": "#62538c",
+                    "inverse-primary": "#cfbdff",
+                    "primary": "#625290",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#4d3d75",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#655592",
+                    "secondary-container": "#e4e0f0",
+                    "tertiary-container": "#7c6ba7",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#4c3d79",
+                    "outline-variant": "#cac4d0",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#fbf9f8",
+                    "on-secondary-fixed-variant": "#474552",
+                    "outline": "#7a7580",
+                    "surface-variant": "#e4e2e1",
+                    "on-surface-variant": "#49454f",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#fbf9f8",
+                    "background": "#fbf9f8",
+                    "surface-container": "#f0eded",
+                    "surface-dim": "#dcd9d9",
+                    "on-background": "#1b1c1c",
+                    "surface-container-low": "#f6f3f2",
+                    "on-surface": "#1b1c1c",
+                    "primary-container": "#7b6baa",
+                    "surface-container-high": "#eae8e7",
+                    "on-error-container": "#93000a"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+                "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .soft-shadow {
+        box-shadow: 0 4px 24px rgba(107, 91, 149, 0.08);
+    }
+</style>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex items-center justify-center px-4">
+
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant p-8">
+
+    <div class="flex flex-col items-center mb-6">
+        <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined text-on-primary text-3xl">lock</span>
+        </div>
+        <h1 class="font-headline-md text-2xl text-on-surface">Panel Administrativo</h1>
+        <p class="text-secondary text-sm mt-1">Andrea Arrieta</p>
+    </div>
+
+    {% if error %}
+    <div class="mb-4 px-4 py-3 rounded-lg bg-error-container text-on-error-container text-sm">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}" class="flex flex-col gap-4">
+        <div>
+            <label class="block text-label-md text-on-surface-variant mb-1" for="usuario">Usuario</label>
+            <input class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="usuario" name="usuario" type="text" placeholder="admin" required/>
+        </div>
+        <div>
+            <label class="block text-label-md text-on-surface-variant mb-1" for="correo">Correo</label>
+            <input class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="correo" name="correo" type="email" placeholder="correo@ejemplo.com" required/>
+        </div>
+        <div>
+            <label class="block text-label-md text-on-surface-variant mb-1" for="password">Contraseña</label>
+            <input class="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="password" name="password" type="password" placeholder="••••••••" required/>
+        </div>
+
+        <button class="mt-2 w-full rounded-lg bg-primary text-on-primary font-medium py-2.5 hover:opacity-90 transition" type="submit">
+            Iniciar sesión
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

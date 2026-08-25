@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Administrador
+     - Andrea Arrieta</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#5f5d6a",
+                        "primary-fixed": "#e8ddff",
+                        "tertiary": "#62538c",
+                        "inverse-primary": "#cfbdff",
+                        "primary": "#625290",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#4d3d75",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#655592",
+                        "secondary-container": "#e4e0f0",
+                        "tertiary-container": "#7c6ba7",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#4c3d79",
+                        "outline-variant": "#cac4d0",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fbf9f8",
+                        "tertiary-fixed-dim": "#cfbdfe",
+                        "on-secondary-fixed-variant": "#474552",
+                        "inverse-on-surface": "#f3f0f0",
+                        "inverse-surface": "#303030",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#200e4b",
+                        "on-secondary-fixed": "#1b1a25",
+                        "outline": "#7a7580",
+                        "surface-variant": "#e4e2e1",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-surface-variant": "#49454f",
+                        "surface-container-highest": "#e4e2e1",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e4e0f0",
+                        "surface": "#fbf9f8",
+                        "background": "#fbf9f8",
+                        "on-secondary-container": "#656370",
+                        "surface-container": "#f0eded",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary-fixed": "#201047",
+                        "surface-dim": "#dcd9d9",
+                        "on-background": "#1b1c1c",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "primary-container": "#7b6baa",
+                        "primary-fixed-dim": "#cfbdff",
+                        "surface-container-high": "#eae8e7",
+                        "secondary-fixed-dim": "#c8c4d4",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "md": "24px",
+                        "margin-desktop": "64px",
+                        "sm": "12px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 24px rgba(107, 91, 149, 0.05);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #F8F9FA 25%, #F3EFFF 50%, #F8F9FA 75%);
+            background-size: 200% 100%;
+            animation: shimmer-animation 1.5s infinite linear;
+        }
+        @keyframes shimmer-animation {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen flex flex-col z-40 bg-surface-container-low border-r border-outline-variant docked full-height w-64 rounded-r-xl transition-transform duration-200 ease-in-out">
+<!-- Brand Header -->
+<div class="px-md py-lg flex flex-col items-center border-b border-surface-dim">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-sm soft-shadow">
+<img alt="Andrea Arrieta Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female administrative director in a minimalist modern office setting, bright natural lighting, soft focus background, exuding calmness and competence, light pastel color palette with hints of lavender." src="{{ url_for('static', filename='img/andrea-2.png') }}"/>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Andrea Arrieta</h2>
+<p class="font-label-sm text-label-sm text-secondary mt-xs">Administrador</p>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col flex-1 py-md gap-xs font-label-md text-label-md">
+<!-- Active Tab -->
+<li class="px-md">
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container border-l-4 border-primary rounded-r-full py-3 px-4 hover:translate-x-1 duration-200" href="{{ url_for('admin') }}">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Inicio
+                </a>
+</li>
+<!-- Inactive Tabs -->
+<li class="px-md">
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full border-l-4 border-transparent hover:translate-x-1 duration-200" href="{{ url_for('citas') }}">
+<span class="material-symbols-outlined text-[20px]">event</span>
+                    Citas
+                </a>
+</li>
+<li class="px-md">
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full border-l-4 border-transparent hover:translate-x-1 duration-200" href="{{ url_for('pacientes') }}">
+<span class="material-symbols-outlined text-[20px]">group</span>
+                    Pacientes
+                </a>
+</li>
+<li class="px-md">
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full border-l-4 border-transparent hover:translate-x-1 duration-200" href="{{ url_for('tratamientos') }}">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+                    Tratamientos
+                </a>
+</li>
+<li class="px-md">
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-r-full border-l-4 border-transparent hover:translate-x-1 duration-200" href="{{ url_for('profesionales') }}">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+                    Profesionales
+                </a>
+</li>
+</ul>
+<!-- Footer Tab -->
+<div class="p-md mt-auto border-t border-surface-dim font-label-md text-label-md">
+<a class="flex items-center gap-base text-secondary py-3 px-4 hover:bg-surface-container-high transition-all rounded-full hover:translate-x-1 duration-200" href="{{ url_for('inicio') }}">
+<span class="material-symbols-outlined text-[20px]">language</span>
+                Volver al sitio web
+            </a>
+<a class="flex items-center gap-base text-error py-3 px-4 hover:bg-error-container transition-all rounded-full hover:translate-x-1 duration-200" href="{{ url_for('logout') }}">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Cerrar sesión
+            </a>
+</div>
+</nav>
+<!-- Main Workspace Area -->
+<div class="ml-64 w-[calc(100%-16rem)] flex flex-col h-screen">
+<!-- TopNavBar (Small) -->
+<header class="flex justify-between items-center h-16 px-md w-full bg-surface border-b border-outline-variant docked top-0 z-30 shrink-0">
+<!-- Search on Left -->
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full px-4 py-2 w-64 border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-fixed-dim/50 transition-all">
+<span class="material-symbols-outlined text-secondary text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface w-full p-0 placeholder:text-secondary" placeholder="Buscar..." type="text"/>
+</div>
+<!-- Title (Centered intentionally for balance, though usually right next to search, let's keep it visually clean) -->
+<h1 class="font-headline-sm text-headline-sm text-on-surface absolute left-1/2 -translate-x-1/2">Dashboard</h1>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-primary-fixed-dim/20 transition-all hover:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-primary-fixed-dim/20 transition-all hover:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-sm border border-outline-variant">
+<img alt="Andrea Arrieta Avatar" class="w-full h-full object-cover" data-alt="A small circular avatar thumbnail showing a professional smiling softly, minimalist lighting, lavender background." src="{{ url_for('static', filename='img/andrea-3.png') }}"/>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-margin-desktop">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-margin-desktop">
+<!-- Summary Cards Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-shadow hover:-translate-y-[2px] transition-transform duration-300 flex flex-col gap-sm border border-transparent hover:border-primary-fixed-dim relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/30 rounded-bl-[100px] -z-10"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Total de pacientes</span>
+<span class="material-symbols-outlined text-tertiary bg-secondary-container p-2 rounded-lg">group</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-sm">124</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-shadow hover:-translate-y-[2px] transition-transform duration-300 flex flex-col gap-sm border border-transparent hover:border-primary-fixed-dim relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/30 rounded-bl-[100px] -z-10"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Citas programadas</span>
+<span class="material-symbols-outlined text-tertiary bg-secondary-container p-2 rounded-lg">event</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-sm">18</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-shadow hover:-translate-y-[2px] transition-transform duration-300 flex flex-col gap-sm border border-transparent hover:border-primary-fixed-dim relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/30 rounded-bl-[100px] -z-10"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Tratamientos activos</span>
+<span class="material-symbols-outlined text-tertiary bg-secondary-container p-2 rounded-lg">psychology</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-sm">42</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-shadow hover:-translate-y-[2px] transition-transform duration-300 flex flex-col gap-sm border border-transparent hover:border-primary-fixed-dim relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/30 rounded-bl-[100px] -z-10"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary">Profesionales registrados</span>
+<span class="material-symbols-outlined text-tertiary bg-secondary-container p-2 rounded-lg">medical_services</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary mt-sm">5</div>
+</div>
+</section>
+<!-- Tables and Secondary Data Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- Upcoming Appointments Table (Spans 2 columns) -->
+<section class="lg:col-span-2 bg-surface-container-lowest rounded-xl soft-shadow border border-surface-dim overflow-hidden flex flex-col">
+<div class="p-md border-b border-surface-dim flex justify-between items-center bg-surface-container-low/50">
+<h3 class="font-headline-sm text-headline-sm text-primary">Próximas Citas</h3>
+<button class="font-label-sm text-label-sm text-primary hover:text-tertiary transition-colors">Ver todas</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="font-label-sm text-label-sm text-secondary bg-surface-container-low/30">
+<th class="py-3 px-md font-medium w-1/4">Fecha</th>
+<th class="py-3 px-md font-medium w-1/4">Hora</th>
+<th class="py-3 px-md font-medium w-1/4">Paciente</th>
+<th class="py-3 px-md font-medium w-1/4">Profesional</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-surface-dim hover:bg-primary-fixed-dim/20 transition-colors duration-150">
+<td class="py-4 px-md">24 agosto, 2026</td>
+<td class="py-4 px-md text-tertiary">09:00 AM</td>
+<td class="py-4 px-md font-medium text-on-surface">Carlos Mendoza</td>
+<td class="py-4 px-md text-secondary">Dra. Silva</td>
+</tr>
+<tr class="border-b border-surface-dim hover:bg-primary-fixed-dim/20 transition-colors duration-150">
+<td class="py-4 px-md">10 sep, 2026</td>
+<td class="py-4 px-md text-tertiary">10:30 AM</td>
+<td class="py-4 px-md font-medium text-on-surface">Lucía Fernández</td>
+<td class="py-4 px-md text-secondary">Dr. Gómez</td>
+</tr>
+<tr class="border-b border-surface-dim hover:bg-primary-fixed-dim/20 transition-colors duration-150">
+<td class="py-4 px-md">02 sep, 2026</td>
+<td class="py-4 px-md text-tertiary">02:00 PM</td>
+<td class="py-4 px-md font-medium text-on-surface">Martín Ruiz</td>
+<td class="py-4 px-md text-secondary">Dra. Silva</td>
+</tr>
+<tr class="border-b border-surface-dim hover:bg-primary-fixed-dim/20 transition-colors duration-150">
+<td class="py-4 px-md">05 Oct, 2026</td>
+<td class="py-4 px-md text-tertiary">08:30 AM</td>
+<td class="py-4 px-md font-medium text-on-surface">Ana Torres</td>
+<td class="py-4 px-md text-secondary">Dr. Ríos</td>
+</tr>
+<tr class="hover:bg-primary-fixed-dim/20 transition-colors duration-150">
+<td class="py-4 px-md">17 sep, 2026</td>
+<td class="py-4 px-md text-tertiary">11:00 AM</td>
+<td class="py-4 px-md font-medium text-on-surface">Elena Vargas</td>
+<td class="py-4 px-md text-secondary">Dra. Silva</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Auxiliary Column for Empty States & Loaders -->
+<div class="flex flex-col gap-md">
+<!-- Empty State Example -->
+<section class="bg-surface-container-lowest rounded-xl p-lg soft-shadow border border-surface-dim flex flex-col items-center justify-center text-center flex-1">
+<div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined text-[32px] text-tertiary">folder_open</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Sin documentos recientes</h4>
+<p class="font-body-md text-body-md text-secondary mb-md">No hay archivos clínicos procesados el día de hoy.</p>
+<button class="bg-[#8E7DBE] hover:bg-[#7c6ba7] text-white font-label-md text-label-md py-2 px-6 rounded-lg transition-colors">
+                                Subir Archivo
+                            </button>
+</section>
+<!-- Loading Skeleton Example -->
+<section class="bg-surface-container-lowest rounded-xl p-md soft-shadow border border-surface-dim flex flex-col gap-sm">
+<div class="flex justify-between items-center mb-sm">
+<div class="shimmer h-6 w-32 rounded-DEFAULT"></div>
+</div>
+<!-- Skeleton Item 1 -->
+<div class="flex items-center gap-sm">
+<div class="shimmer h-10 w-10 rounded-full shrink-0"></div>
+<div class="flex flex-col gap-2 w-full">
+<div class="shimmer h-4 w-3/4 rounded-DEFAULT"></div>
+<div class="shimmer h-3 w-1/2 rounded-DEFAULT"></div>
+</div>
+</div>
+<hr class="border-surface-dim my-2"/>
+<!-- Skeleton Item 2 -->
+<div class="flex items-center gap-sm">
+<div class="shimmer h-10 w-10 rounded-full shrink-0"></div>
+<div class="flex flex-col gap-2 w-full">
+<div class="shimmer h-4 w-5/6 rounded-DEFAULT"></div>
+<div class="shimmer h-3 w-1/3 rounded-DEFAULT"></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

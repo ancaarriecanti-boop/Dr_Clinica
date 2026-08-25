@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Profesionales - Andrea Arrieta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#5f5d6a",
+                      "primary-fixed": "#e8ddff",
+                      "tertiary": "#62538c",
+                      "inverse-primary": "#cfbdff",
+                      "primary": "#625290",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#4d3d75",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#655592",
+                      "secondary-container": "#e4e0f0",
+                      "tertiary-container": "#7c6ba7",
+                      "on-primary-container": "#fffbff",
+                      "on-primary-fixed-variant": "#4c3d79",
+                      "outline-variant": "#cac4d0",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#fbf9f8",
+                      "tertiary-fixed-dim": "#cfbdfe",
+                      "on-secondary-fixed-variant": "#474552",
+                      "inverse-on-surface": "#f3f0f0",
+                      "inverse-surface": "#303030",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#200e4b",
+                      "on-secondary-fixed": "#1b1a25",
+                      "outline": "#7a7580",
+                      "surface-variant": "#e4e2e1",
+                      "tertiary-fixed": "#e9ddff",
+                      "on-surface-variant": "#49454f",
+                      "surface-container-highest": "#e4e2e1",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#e4e0f0",
+                      "surface": "#fbf9f8",
+                      "background": "#fbf9f8",
+                      "on-secondary-container": "#656370",
+                      "surface-container": "#f0eded",
+                      "on-tertiary-container": "#fffbff",
+                      "on-tertiary-fixed": "#201047",
+                      "surface-dim": "#dcd9d9",
+                      "on-background": "#1b1c1c",
+                      "surface-container-low": "#f6f3f2",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#1b1c1c",
+                      "primary-container": "#7b6baa",
+                      "primary-fixed-dim": "#cfbdff",
+                      "surface-container-high": "#eae8e7",
+                      "secondary-fixed-dim": "#c8c4d4",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "md": "24px",
+                      "margin-desktop": "64px",
+                      "sm": "12px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .material-symbols-outlined {
+              font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+          }
+          
+          /* Custom scrollbar for minimalist feel */
+          ::-webkit-scrollbar {
+              width: 8px;
+              height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+              background: #fbf9f8; 
+          }
+          ::-webkit-scrollbar-thumb {
+              background: #cac4d0; 
+              border-radius: 4px;
+          }
+          ::-webkit-scrollbar-thumb:hover {
+              background: #7a7580; 
+          }
+      </style>
+</head>
+<body class="bg-background text-on-background antialiased font-body-md min-h-screen flex selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- Shared Component: SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen flex flex-col z-40 docked full-height left-0 w-64 rounded-r-xl bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant flat no shadows">
+<!-- Header -->
+<div class="px-md py-lg border-b border-outline-variant flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-container shrink-0 flex items-center justify-center text-on-primary-container font-headline-sm">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply" data-alt="A clean, minimalist abstract geometric logo design combining soft circular forms in gentle lilac tones, suitable for a professional wellness practice." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6DOSs52ATT_QWKunBZ_4S2YtZEJr27ibyiqbMK5KnhdH9yc1LrKKjnsEL4OK0Dm6QAV5T-sDbu4zf7B1kdUhbH3Ax_gSmjeT9f58MImDERW2x-bNkUX39IpbhfbMgksLalBvlPh2Jlkic0h-NdxmUPkhEPDXqlzr03gASHa0Rq4p-ycmpXvNNJ95gqsukCcrUgPpbj-h7J5DYXPWiB5dr7ufoCYfu0s0tGPajfKP_LmHmLFbOmIaCUg"/>
+</div>
+<div class="overflow-hidden">
+<h1 class="text-headline-sm font-headline-sm text-primary dark:text-primary-fixed truncate" title="Andrea Arrieta">Andrea Arrieta</h1>
+<p class="font-label-sm text-label-sm text-secondary truncate" title="Administrador">Administrador</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-md flex flex-col gap-1">
+<!-- Inactive -->
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 mx-2 rounded-lg" href="{{ url_for('admin') }}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 mx-2 rounded-lg" href="{{ url_for('citas') }}">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-md text-label-md">Citas</span>
+</a>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 mx-2 rounded-lg" href="{{ url_for('pacientes') }}">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Pacientes</span>
+</a>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 mx-2 rounded-lg" href="{{ url_for('tratamientos') }}">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">Tratamientos</span>
+</a>
+<!-- Active -->
+<a class="flex items-center gap-base bg-secondary-container dark:bg-on-primary-fixed-variant text-on-secondary-container dark:text-primary-fixed border-l-4 border-primary rounded-r-full py-3 px-4 transition-transform duration-200 ease-in-out mr-2" href="{{ url_for('profesionales') }}">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-label-md text-label-md">Profesionales</span>
+</a>
+</div>
+<!-- Footer Tab -->
+<div class="p-md border-t border-outline-variant mt-auto">
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-lg" href="{{ url_for('inicio') }}">
+<span class="material-symbols-outlined">language</span>
+<span class="font-label-md text-label-md">Volver al sitio web</span>
+</a>
+<a class="flex items-center gap-base text-error py-3 px-4 hover:bg-error-container transition-all hover:translate-x-1 duration-200 rounded-lg" href="{{ url_for('logout') }}">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Cerrar sesión</span>
+</a>
+</div>
+</nav>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col ml-64 w-[calc(100%-16rem)] min-h-screen">
+<!-- Shared Component: TopNavBar (Small) -->
+<header class="flex justify-between items-center h-16 px-md w-full bg-surface dark:bg-surface-container-lowest border-b border-outline-variant flat no shadows sticky top-0 z-30">
+<!-- Search Bar (on_left) -->
+<div class="flex-1 flex items-center max-w-md">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border border-transparent focus:border-primary/30 rounded-full py-2 pl-10 pr-4 font-body-md text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary/10 transition-all outline-none" placeholder="Buscar en profesionales..." type="text"/>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-sm">
+<button aria-label="Notificaciones" class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-colors flex items-center justify-center relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button aria-label="Ajustes" class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-9 h-9 rounded-full ml-sm border border-outline-variant overflow-hidden cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a professional clinic administrator smiling warmly, soft natural lighting, minimalist bright background, high quality professional photography." src="{{ url_for('static', filename='img/andrea-3.png') }}"/>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<main class="flex-1 p-margin-desktop bg-surface-container-low">
+<!-- Page Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div class="max-w-2xl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2 tracking-tight">Gestión de Profesionales</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Administre el directorio de especialistas. Añada nuevos perfiles, edite información existente o gestione los accesos al sistema clínico.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg hover:bg-surface-tint transition-all duration-200 shadow-[0_4px_14px_rgba(98,82,144,0.15)] hover:shadow-[0_6px_20px_rgba(98,82,144,0.2)] hover:-translate-y-0.5 flex items-center gap-sm shrink-0" onclick="document.getElementById('modal-nuevo-profesional').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Nuevo profesional
+                </button>
+</div>
+<!-- Main Data Canvas -->
+<div class="bg-surface-container-lowest rounded-[1.5rem] border border-outline-variant shadow-[0_8px_30px_rgba(107,91,149,0.04)] overflow-hidden">
+<!-- Table Controls (Filters/Views) -->
+<div class="p-md border-b border-outline-variant flex items-center justify-between bg-surface-bright">
+<div class="flex gap-2">
+<button class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm py-1.5 px-4 rounded-full border border-transparent">Todos</button>
+<button class="bg-transparent hover:bg-surface-variant text-secondary font-label-sm text-label-sm py-1.5 px-4 rounded-full border border-outline-variant transition-colors">Activos</button>
+<button class="bg-transparent hover:bg-surface-variant text-secondary font-label-sm text-label-sm py-1.5 px-4 rounded-full border border-outline-variant transition-colors">Inactivos</button>
+</div>
+<button class="text-secondary hover:text-primary transition-colors flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filtrar
+                    </button>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-secondary font-label-sm text-label-sm">
+<th class="py-4 px-md font-medium text-outline">Nombre</th>
+<th class="py-4 px-md font-medium text-outline">Apellido</th>
+<th class="py-4 px-md font-medium text-outline">Especialidad</th>
+<th class="py-4 px-md font-medium text-outline">Estado</th>
+<th class="py-4 px-md font-medium text-outline text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+{% for prof in profesionales %}
+<tr class="border-b border-surface-variant hover:bg-primary-fixed/30 transition-colors duration-150 group">
+<td class="py-4 px-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary font-label-sm flex items-center justify-center shrink-0">{{ (prof.nombre[:1] ~ prof.apellido[:1])|upper }}</div>
+<span class="font-medium text-on-surface">{{ prof.nombre }}</span>
+</div>
+</td>
+<td class="py-4 px-md text-on-surface-variant">{{ prof.apellido }}</td>
+<td class="py-4 px-md text-on-surface-variant">{{ prof.especialidad or '—' }}</td>
+<td class="py-4 px-md">
+{% if prof.estado == 'Activo' %}
+<span class="inline-flex items-center gap-1 bg-surface-container text-secondary font-label-sm py-1 px-2.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        Activo
+                                    </span>
+{% else %}
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-secondary font-label-sm py-1 px-2.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                        Inactivo
+                                    </span>
+{% endif %}
+</td>
+<td class="py-4 px-md text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-secondary hover:text-primary hover:bg-primary-fixed rounded-md transition-colors" title="Editar">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-secondary hover:text-error hover:bg-error-container rounded-md transition-colors" title="Eliminar">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+{% else %}
+<tr>
+<td class="py-6 px-md text-center text-secondary" colspan="5">Aún no hay profesionales registrados.</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<!-- Pagination/Footer -->
+<div class="p-4 border-t border-outline-variant bg-surface-bright flex items-center justify-between text-secondary font-label-sm">
+<span>Mostrando {{ profesionales|length }} de {{ profesionales|length }} profesionales</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal: Nuevo Profesional -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-margin-mobile" id="modal-nuevo-profesional">
+<!-- Backdrop Blur -->
+<div class="absolute inset-0 bg-inverse-surface/20 backdrop-blur-md transition-opacity" onclick="document.getElementById('modal-nuevo-profesional').classList.add('hidden')"></div>
+<!-- Modal Content Container -->
+<div class="relative bg-surface-container-lowest w-full max-w-lg rounded-[1.5rem] shadow-[0_12px_40px_rgba(107,91,149,0.12)] overflow-hidden flex flex-col transform transition-transform scale-100">
+<!-- Modal Header -->
+<div class="px-md py-5 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Nuevo Profesional</h3>
+</div>
+<button class="text-secondary hover:text-on-surface transition-colors p-2 rounded-full hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" onclick="document.getElementById('modal-nuevo-profesional').classList.add('hidden')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body (Form) -->
+<div class="p-md flex-1">
+<form class="space-y-6" id="newProfesionalForm" action="{{ url_for('nuevo_profesional') }}" method="POST">
+<div class="space-y-4">
+<!-- Input: Nombre -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-1" for="input-nombre">Nombre <span class="text-error">*</span></label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" id="input-nombre" name="nombre" placeholder="Ej. Juan Carlos" required="" type="text"/>
+</div>
+<!-- Input: Apellido -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-1" for="input-apellido">Apellido <span class="text-error">*</span></label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" id="input-apellido" name="apellido" placeholder="Ej. Pérez Gómez" required="" type="text"/>
+</div>
+<!-- Optional Extra Field to make form look realistic -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant ml-1" for="input-especialidad">Especialidad principal</label>
+<div class="relative">
+<select class="w-full bg-surface border border-outline-variant rounded-lg pl-4 pr-10 py-3 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none appearance-none" id="input-especialidad" name="especialidad">
+<option disabled="" selected="" value="">Seleccione una especialidad</option>
+<option value="Psicología Clínica">Psicología Clínica</option>
+<option value="Psicología Infantil">Psicología Infantil</option>
+<option value="Terapia de Pareja">Terapia de Pareja</option>
+<option value="Terapia Familiar">Terapia Familiar</option>
+<option value="Psiquiatría">Psiquiatría</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</form>
+</div>
+<!-- Modal Footer (Actions) -->
+<div class="px-md py-4 border-t border-outline-variant bg-surface-bright flex justify-end gap-3">
+<button class="bg-transparent text-primary font-label-md text-label-md py-2.5 px-5 rounded-lg border border-primary/30 hover:border-primary hover:bg-primary-fixed/20 transition-all focus:outline-none focus:ring-2 focus:ring-primary/20" onclick="document.getElementById('modal-nuevo-profesional').classList.add('hidden')" type="button">
+                    Cancelar
+                </button>
+<button class="bg-primary hover:bg-surface-tint text-on-primary font-label-md text-label-md py-2.5 px-6 rounded-lg transition-all shadow-sm hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface" form="newProfesionalForm" type="submit">
+                    Guardar
+                </button>
+</div>
+</div>
+</div>
+</body></html>

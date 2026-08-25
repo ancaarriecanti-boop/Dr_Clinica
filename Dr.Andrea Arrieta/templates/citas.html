@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Citas - Andrea Arrieta</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#5f5d6a",
+                      "primary-fixed": "#e8ddff",
+                      "tertiary": "#62538c",
+                      "inverse-primary": "#cfbdff",
+                      "primary": "#625290",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#4d3d75",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#655592",
+                      "secondary-container": "#e4e0f0",
+                      "tertiary-container": "#7c6ba7",
+                      "on-primary-container": "#fffbff",
+                      "on-primary-fixed-variant": "#4c3d79",
+                      "outline-variant": "#cac4d0",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#fbf9f8",
+                      "tertiary-fixed-dim": "#cfbdfe",
+                      "on-secondary-fixed-variant": "#474552",
+                      "inverse-on-surface": "#f3f0f0",
+                      "inverse-surface": "#303030",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#200e4b",
+                      "on-secondary-fixed": "#1b1a25",
+                      "outline": "#7a7580",
+                      "surface-variant": "#e4e2e1",
+                      "tertiary-fixed": "#e9ddff",
+                      "on-surface-variant": "#49454f",
+                      "surface-container-highest": "#e4e2e1",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#e4e0f0",
+                      "surface": "#fbf9f8",
+                      "background": "#fbf9f8",
+                      "on-secondary-container": "#656370",
+                      "surface-container": "#f0eded",
+                      "on-tertiary-container": "#fffbff",
+                      "on-tertiary-fixed": "#201047",
+                      "surface-dim": "#dcd9d9",
+                      "on-background": "#1b1c1c",
+                      "surface-container-low": "#f6f3f2",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#1b1c1c",
+                      "primary-container": "#7b6baa",
+                      "primary-fixed-dim": "#cfbdff",
+                      "surface-container-high": "#eae8e7",
+                      "secondary-fixed-dim": "#c8c4d4",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "md": "24px",
+                      "margin-desktop": "64px",
+                      "sm": "12px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Ambient shadow for cards */
+        .ambient-shadow {
+            box-shadow: 0 4px 20px rgba(107, 91, 149, 0.05);
+        }
+        
+        /* Table row hover */
+        .table-row:hover {
+            background-color: rgba(98, 82, 144, 0.02);
+        }
+        
+        /* Input focus glow */
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(98, 82, 144, 0.2);
+            border-color: #625290;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex font-body-md">
+<!-- Side Navigation -->
+<nav class="hidden md:flex fixed left-0 top-0 h-screen flex flex-col z-40 bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant docked full-height left-0 w-64 rounded-r-xl">
+<div class="p-md flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small, professional profile avatar of a woman with dark hair, wearing a clean, modern white blouse. The background is a soft, minimal lilac gradient. The lighting is bright and evenly distributed, creating a fresh, approachable, and professional psychological practice aesthetic." src="{{ url_for('static', filename='img/andrea-3.png') }}"/>
+<div>
+<div class="text-headline-sm font-headline-sm text-primary dark:text-primary-fixed leading-tight">Andrea Arrieta</div>
+<div class="font-label-sm text-label-sm text-secondary">Administrador</div>
+</div>
+</div>
+<div class="flex-1 px-sm py-4 space-y-2">
+<!-- Inactive -->
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-lg group" href="{{ url_for('admin') }}">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Inicio</span>
+</a>
+<!-- Active -->
+<a class="flex items-center gap-base bg-secondary-container dark:bg-on-primary-fixed-variant text-on-secondary-container dark:text-primary-fixed border-l-4 border-primary rounded-r-full py-3 px-4 transition-transform duration-200 ease-in-out" href="{{ url_for('citas') }}">
+<span class="material-symbols-outlined icon-fill" data-icon="event" data-weight="fill">event</span>
+<span class="font-label-md text-label-md font-bold">Citas</span>
+</a>
+<!-- Inactive -->
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-lg group" href="{{ url_for('pacientes') }}">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Pacientes</span>
+</a>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-lg group" href="{{ url_for('tratamientos') }}">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">Tratamientos</span>
+</a>
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-lg group" href="{{ url_for('profesionales') }}">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-label-md text-label-md">Profesionales</span>
+</a>
+</div>
+<div class="p-sm">
+<a class="flex items-center gap-base text-secondary dark:text-on-secondary-fixed-variant py-3 px-4 hover:bg-surface-container-high transition-all hover:translate-x-1 duration-200 rounded-lg" href="{{ url_for('inicio') }}">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span class="font-label-md text-label-md">Volver al sitio web</span>
+</a>
+<a class="flex items-center gap-base text-error py-3 px-4 hover:bg-error-container transition-all hover:translate-x-1 duration-200 rounded-lg" href="{{ url_for('logout') }}">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Cerrar sesión</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 bg-surface min-h-screen">
+<!-- Top App Bar (Small) -->
+<header class="flex justify-between items-center h-16 px-md w-full bg-surface dark:bg-surface-container-lowest border-b border-outline-variant docked top-0">
+<div class="flex items-center gap-sm">
+<!-- Mobile Menu Button -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface">Gestión de Citas</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-colors hidden md:block">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-primary-fixed-dim/20 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-[1200px] mx-auto">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Citas Programadas</h1>
+<p class="font-body-md text-body-md text-secondary mt-1">Administra y visualiza la agenda de pacientes.</p>
+</div>
+<div class="flex items-center gap-4 w-full sm:w-auto">
+<!-- View Toggle -->
+<div class="bg-surface-container-low p-1 rounded-lg flex gap-1 border border-outline-variant">
+<button class="px-4 py-2 bg-surface text-primary rounded shadow-sm font-label-md text-label-md transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">list</span>
+                             Tabla
+                        </button>
+<button class="px-4 py-2 text-secondary hover:text-primary rounded font-label-md text-label-md transition-all flex items-center gap-2 hover:bg-surface/50">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                             Calendario
+                        </button>
+</div>
+<!-- Primary Action -->
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md text-label-md hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex items-center gap-2 whitespace-nowrap" id="openModalBtn">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Nueva cita
+                    </button>
+</div>
+</div>
+<!-- Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow border border-outline-variant/50 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-surface/50">
+<th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Fecha</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Hora</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Paciente</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Profesional</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+{% for cita in citas %}
+<tr class="border-b border-outline-variant/30 table-row transition-colors">
+<td class="py-4 px-6 text-on-surface">{{ cita.fecha }}</td>
+<td class="py-4 px-6 text-on-surface-variant">{{ cita.hora }}</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center font-label-md text-label-md font-bold">{{ cita.paciente[:2].upper() }}</div>
+<span class="text-on-surface font-medium">{{ cita.paciente }}</span>
+</div>
+</td>
+<td class="py-4 px-6 text-secondary">{{ cita.profesional }}</td>
+<td class="py-4 px-6 text-right">
+<button class="text-secondary hover:text-primary p-2 rounded-full hover:bg-primary-fixed-dim/20 transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</td>
+</tr>
+{% else %}
+<tr>
+<td class="py-6 px-6 text-secondary text-center" colspan="5">Aún no hay citas registradas.</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer area -->
+<div class="p-4 border-t border-outline-variant/30 flex justify-between items-center text-secondary font-label-sm text-label-sm">
+<span>Mostrando {{ citas|length }} cita{{ 's' if citas|length != 1 else '' }}</span>
+<div class="flex gap-2">
+<button class="p-1 hover:text-primary transition-colors disabled:opacity-50"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Nueva Cita -->
+<div class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300" id="appointmentModal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm transition-opacity" id="modalBackdrop"></div>
+<!-- Modal Content -->
+<div class="relative bg-surface-container-lowest w-full max-w-lg rounded-[1.5rem] p-md shadow-xl transform scale-95 transition-all duration-300 border border-outline-variant/20 mx-4" id="modalContent">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Nueva Cita</h2>
+<button class="text-secondary hover:text-primary p-2 rounded-full hover:bg-surface-container-high transition-colors" id="closeModalBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-5" action="{{ url_for('nueva_cita') }}" method="POST">
+<div class="grid grid-cols-2 gap-4">
+<!-- Fecha -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Fecha</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none input-glow transition-all text-on-surface" name="fecha" required="" type="date"/>
+</div>
+</div>
+<!-- Hora -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Hora</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">schedule</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none input-glow transition-all text-on-surface" name="hora" required="" type="time"/>
+</div>
+</div>
+</div>
+<!-- Paciente -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Paciente</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">person</span>
+<select class="w-full pl-10 pr-10 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none input-glow transition-all text-on-surface appearance-none" name="paciente_id" required="">
+<option disabled="" selected="" value="">Seleccione un paciente</option>
+{% for paciente in pacientes %}
+<option value="{{ paciente.id }}">{{ paciente.nombre }} {{ paciente.apellido }}</option>
+{% endfor %}
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Profesional -->
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Profesional</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">medical_information</span>
+<select class="w-full pl-10 pr-10 py-2.5 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none input-glow transition-all text-on-surface appearance-none" name="profesional_id" required="">
+<option disabled="" selected="" value="">Seleccione un profesional</option>
+{% for profesional in profesionales %}
+<option value="{{ profesional.id }}">{{ profesional.nombre }} {{ profesional.apellido }}</option>
+{% endfor %}
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-4 flex justify-end gap-3 border-t border-outline-variant/30 mt-6">
+<button class="px-6 py-2.5 border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors bg-transparent" id="cancelModalBtn" type="button">
+                        Cancelar
+                    </button>
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm" type="submit">
+                        Guardar
+                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Minimal Script for Modal Interaction -->
+<script>
+        const modal = document.getElementById('appointmentModal');
+        const modalContent = document.getElementById('modalContent');
+        const openBtn = document.getElementById('openModalBtn');
+        const closeBtns = [document.getElementById('closeModalBtn'), document.getElementById('cancelModalBtn'), document.getElementById('modalBackdrop')];
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            // small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // match duration
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtns.forEach(btn => btn?.addEventListener('click', closeModal));
+    </script>
+</body></html>
